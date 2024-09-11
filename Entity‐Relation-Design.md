@@ -2,7 +2,7 @@ In this wiki page, we will briefly discuss the design of the entities and relati
 
 # Sub ER Diagrams
 
-![image](https://github.com/user-attachments/assets/0e8766b6-beb3-4ae0-9b97-a64ad2f2ee07)
+![User-Item-Trade ER Diagram](https://github.com/user-attachments/assets/0e8766b6-beb3-4ae0-9b97-a64ad2f2ee07)
 
 The image above illustrate the relationship between `Users` and `Item`.
 
@@ -12,7 +12,7 @@ The image above illustrate the relationship between `Users` and `Item`.
 
 ---
 
-![image](https://github.com/user-attachments/assets/190ef8ea-fc56-4345-97f1-daae16532962)
+![User-ContactInfo Diagram](https://github.com/user-attachments/assets/190ef8ea-fc56-4345-97f1-daae16532962)
 
 Image above shows sub ER diagram between `User` and `ContactInfo`.
 
@@ -26,7 +26,7 @@ This feature is implemented by creating a new entity `ContactInfo`, following is
 
 ---
 
-![image](https://github.com/user-attachments/assets/ea63f404-3b29-4e08-aa72-3e855efbbb79)
+![Item-Question ER Diagram](https://github.com/user-attachments/assets/ea63f404-3b29-4e08-aa72-3e855efbbb79)
 
 For each published `Item`, users (especially prospective buyers) are likely to ask some questions that had not been clearly stated in the item description.
 
@@ -40,7 +40,7 @@ Taking the point above into consideration, this system allow any eligible users 
 
 ---
 
-![image](https://github.com/user-attachments/assets/1f5bcbaf-58ef-4691-8268-94ce89d14625)
+![Items-Tags ER Diagram](https://github.com/user-attachments/assets/1f5bcbaf-58ef-4691-8268-94ce89d14625)
 
 Image above describes the item-tag system entities design in this system. Users could add several tags to their published `Item`, and buyers could categorize their search or recommendation flow using `Tag`.
 
@@ -54,9 +54,9 @@ To achieve such relation, we used one more _association table_ besides two entit
 
 # Outline & Overall ER Diagrams
 
-![image](https://github.com/user-attachments/assets/f14e6098-ca7a-4e60-b89d-03481399ecda)
+![Outline ER](https://github.com/user-attachments/assets/f14e6098-ca7a-4e60-b89d-03481399ecda)
 
-![image](https://github.com/user-attachments/assets/9da5fafc-877b-4821-82e9-f6fb7b7a50f0)
+![Full ER](https://github.com/user-attachments/assets/9da5fafc-877b-4821-82e9-f6fb7b7a50f0)
 
 > [!note]
 > If you are suffering issues caused by low image quality or image load issues, you could check out **View ER Diagram DrawIO Project File Online** link in Refs chapter below.
