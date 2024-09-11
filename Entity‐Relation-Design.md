@@ -1,4 +1,4 @@
-In this wiki page, we will breifly discuss the design of the entities and relation in this system.
+In this wiki page, we will briefly discuss the design of the entities and relation in this system.
 
 # Sub ER Diagrams
 
@@ -28,7 +28,7 @@ This feature is implemented by creating a new entity `ContactInfo`, following is
 
 ![image](https://github.com/user-attachments/assets/ea63f404-3b29-4e08-aa72-3e855efbbb79)
 
-For each published `Item`, users (especially prospective buyers) are likely to ask some questions that not had been clearly stated in the item description.
+For each published `Item`, users (especially prospective buyers) are likely to ask some questions that had not been clearly stated in the item description.
 
 Taking the point above into consideration, this system allow any eligible users to ask questions on an specific `Item`.
 
@@ -36,7 +36,7 @@ Taking the point above into consideration, this system allow any eligible users 
 
 - Question could be set to public or private. For public question, any users could read the question and answer.
 
-- Only creater of `Item` can reply.
+- Only creator of `Item` can reply.
 
 ---
 
