@@ -58,7 +58,7 @@ To achieve such relation, we used one more _association table_ besides two entit
 
 ![image](https://github.com/user-attachments/assets/9da5fafc-877b-4821-82e9-f6fb7b7a50f0)
 
-> ![NOTICE]
+> [!note]
 > If you are suffering issues caused by low image quality or image load issues, you could check out **View ER Diagram DrawIO Project File Online** link in Refs chapter below.
 
 # Refs
