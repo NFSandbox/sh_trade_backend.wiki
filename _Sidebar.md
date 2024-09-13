@@ -2,4 +2,4 @@
   - [Entity-Relation Design](./Entity-Relation-Design)
   - [Requirements](./requirements)
 - Blogs
-  - 
+  - [FastAPI Shared Dependencies](./FastAPI-Shared-Dependencies)
