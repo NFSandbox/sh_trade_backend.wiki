@@ -1,6 +1,6 @@
 - Dev Docs
   - [Requirements](./requirements)
   - [Entity-Relation Design](./Entity-Relation-Design)
-  - [Error Handling](./error-handling)
+  - [Error Handling](./exception-handling)
 - Blogs
   - [FastAPI Shared Dependencies](./FastAPI-Shared-Dependencies)
