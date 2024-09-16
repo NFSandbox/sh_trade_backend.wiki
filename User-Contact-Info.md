@@ -9,7 +9,7 @@ When user decided to **start a transaction with item seller, seller of the secon
 
 The access permision of your contact info from item seller is **temporary**. Once **the transaction is confirmed or cancelled**, the seller will **no longer have the permission** to access your contact info.
 
-If you updated/add/remove your contact info, the user who have permission to access your contact info will be able to see the changes.
+If you update/add/remove your contact info, the user who have permission to access your contact info will be able to see the changes.
 
 ### About This Design
 
