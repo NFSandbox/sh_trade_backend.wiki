@@ -3,18 +3,18 @@ This page listed the basic feature requirements of this system.
 
 # Auth
 
-- Login
-  - Login through any contact info entries
-  - Login through username
-- Register
-  - Captcha
+- [x] Login
+  - [x] Login through any contact info entries
+  - [x] Login through username
+- [x] Register
+  - [ ] Captcha
 
 # User Profile
 
 ## Edit Profile
 
-- Edit description
-- Add / remove contact entries
+- [x] Edit description
+- [ ] Add / remove contact entries
 - Verify campus ID
 
 ## View Profile
