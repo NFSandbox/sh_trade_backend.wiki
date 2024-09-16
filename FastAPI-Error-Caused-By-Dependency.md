@@ -18,7 +18,7 @@ Read more: https://fastapi.tiangolo.com/tutorial/response-model/
 The full error is like:
 
 <details>
-<summary>123</summary>
+<summary>Exception Details</summary>
 
 ```
 Process SpawnProcess-90:
