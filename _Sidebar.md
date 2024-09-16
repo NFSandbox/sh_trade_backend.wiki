@@ -4,7 +4,7 @@
 - [Entity-Relation Design](./Entity-Relation-Design)
 - [Error Handling](./exception-handling)
 
-# System Docs:
+# System Docs
 
 - [User Contact Info](./User-Contact-Info)
 
