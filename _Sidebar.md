@@ -1,16 +1,16 @@
 # Developments
 
-## Generals
+### Generals
 
 - [Requirements](./requirements)
 - [Entity-Relation Design](./Entity-Relation-Design)
 
-## Implementation Details
+### Implementation Details
 
 - [Error Handling](./exception-handling)
 - [Soft Delete & Cascade](./Soft-Delete-And-Cascade)
 
-## Resources & Links
+### Resources & Links
 
 - [Dev Resources](./Dev-Resources)
 
