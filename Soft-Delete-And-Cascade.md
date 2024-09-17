@@ -4,13 +4,13 @@ This article will briefly introduce the code pattern we used to deal with soft d
 
 # Query
 
-After searching, I noticed that it's **possible to use the SQLAlchemy built-in feature [Adding Global WHERE Criteria](https://docs.sqlalchemy.org/en/20/orm/session_events.html#adding-global-where-on-criteria)**, However, I didn't dive into it because of limitation of time, and **continuing the method of manually adding of `Entities.deleted == False` as the WHERE clause** when querying.
+After searching, I noticed that it's **possible to use the SQLAlchemy built-in feature [Adding Global WHERE Criteria](https://docs.sqlalchemy.org/en/20/orm/session_events.html#adding-global-where-on-criteria)**, However, I didn't dive into it because of limitation of time, and **continuing the method of manually adding `Entities.deleted == False` as the WHERE clause** when querying.
 
 # Cascade Deletion
 
-This part also need to be implemented by ourselves, here I just determine the basic standard of the implementation patterns.
+This part also need to be implemented by ourselves, this article determine the basic standard of the implementation patterns.
 
-## Creating Cascade Retrieve Function
+## Creating Cascade Function
 
 For **any entity that may need to perform Cascade Deletion**, we **create a function** with name starts with: `get_cascade_[...]`
 
@@ -41,13 +41,13 @@ async def get_cascade_questions_from_items(
     return res.all()
 ```
 
-We should keep in mind that **this function will later be used to determine the items to be cascade deleted**, so the **Join Condition should be concur with the logic of Cascade Deletion**.
+We should keep in mind that **this function will later be used to determine the entities to be delete in cascade**, so the **Join Condition should be concur with the logic of Cascade Deletion**.
 
-For entities that have more than one relationships, there may  be a need to write several different cascade function for different relationships.
+For entities that have more than one relationships, there may  be a need to write several different cascade functions for different relationships.
 
 ## Cascade Delete Function
 
-With the help with the util function above, the cascade deletion will become much more easier.
+With the help with the utility function above, the cascade deletion will become much more easier.
 
 ```python
 async def remove_items_cascade(
@@ -84,11 +84,11 @@ We will create a function called `delete_[entity_name]_cascade()` function.
 
 In this function:
 
-1. Use `get_cascade_[...]` function to determine all entities in other tables that should be deleted.
+1. Use `get_cascade_[...]` function to determine all entities in other tables that should be deleted
 2. Perform cascade delete
-3. Finally, delete entities in this table.
+3. Finally, delete entities in this table
 
-> Note that since we are using Soft Delete, so the **sequence is not matter in SQL level**, and no Foreign Key Constraint error will occurred even if the order is changed. But we **still recommend first delete the cascade entities first**.
+> Note that since we are using Soft Delete, so the **sequence is not matter in SQL level**, and no Foreign Key Constraint error will occurred even if the order is changed. But we **still recommend delete the cascade entities first**.
 
 ## Operation Feedback
 
@@ -107,7 +107,7 @@ class BlukOpeartionInfo(BaseModel):
 	    ...
 ```
 
-For requester, they will finally got an list of json object like below:
+For requester, they will finally got a list of json object with the schema below:
 
 ```json
 [
@@ -124,4 +124,4 @@ For requester, they will finally got an list of json object like below:
 ]
 ```
 
-Notice that we should **always make the first element of the list to be the deletion info for current tables**, not cascade tables. Some of the **project test flows depends on this attributes**.
+Notice that we should **always make the first object of the list to be the deletion info for current tables**, not cascade tables. Some of the **project test flows depends on this attributes**.
