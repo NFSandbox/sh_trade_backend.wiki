@@ -1,6 +1,6 @@
 This project use Soft Delete pattern when handling row deletions in database. However, SQLAlchemy, the ORM Framework we are currently using, does not support well with such pattern.
 
-This article will breifly introduce the code pattern we used to deal with soft delete in our backend system.
+This article will briefly introduce the code pattern we used to deal with soft delete in our backend system.
 
 # Query
 
