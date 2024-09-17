@@ -4,6 +4,10 @@
 - [Entity-Relation Design](./Entity-Relation-Design)
 - [Error Handling](./exception-handling)
 
+-----
+
+- [Dev Resources](./Dev-Resources)
+
 # System Docs
 
 - [User Contact Info](./User-Contact-Info)
