@@ -5,7 +5,7 @@
 - [Requirements](./requirements)
 - [Entity-Relation Design](./Entity-Relation-Design)
 
-### Implementation Details
+### Dev Specifications
 
 - [Error Handling](./exception-handling)
 - [Soft Delete & Cascade](./Soft-Delete-And-Cascade)
