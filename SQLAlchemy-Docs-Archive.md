@@ -25,8 +25,6 @@ This series is tailored for SQLAlchemy ORM, thus contains more various examples,
 - [Relationship-generated WHERE](https://docs.sqlalchemy.org/en/20/orm/queryguide/select.html#orm-queryguide-relationship-operators)
 - [Hybrid Attributes](https://docs.sqlalchemy.org/en/20/orm/extensions/hybrid.html#reusing-hybrid-properties-across-subclasses) Something like `@property` in Python, but more integrated with SQLAlchemy and have more functionality.
 
------
-
 # Others
 
 - [Global WHERE Clauses](https://docs.sqlalchemy.org/en/20/orm/session_events.html#adding-global-where-on-criteria) May be useful when implementing soft-delete.
