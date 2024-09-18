@@ -1,3 +1,4 @@
+
 This project use Soft Delete pattern when handling row deletions in database. However, SQLAlchemy, the ORM Framework we are currently using, does not support well with such pattern.
 
 This article will briefly introduce the code pattern we used to deal with soft delete in our backend system.
@@ -51,7 +52,7 @@ With the help with the utility function above, the cascade deletion will become 
 
 ```python
 async def remove_items_cascade(
-    ss: SessionDep, items: Sequence[orm.Item]
+    ss: SessionDep, items: Sequence[orm.Item], commit: bool = True,
 ) -> List[gene_sche.BlukOpeartionInfo]:
     # record the effective delete count of all entities
     q_count = gene_sche.BlukOpeartionInfo(operation="Cascading delete questions")
@@ -70,8 +71,10 @@ async def remove_items_cascade(
             if not i.deleted:
                 i_count.inc()
             i.deleted = True
-
-        await ss.commit()
+        
+        # commit if flag==true
+        if commit:
+            await ss.commit()
 
         # return info
         return [i_count, q_count]
@@ -87,8 +90,16 @@ In this function:
 1. Use `get_cascade_[...]` function to determine all entities in other tables that should be deleted
 2. Perform cascade delete
 3. Finally, delete entities in this table
+4. Commit the change if needed
 
 > Note that since we are using Soft Delete, so the **sequence is not matter in SQL level**, and no Foreign Key Constraint error will occurred even if the order is changed. But we **still recommend delete the cascade entities first**.
+
+### Commit Flag
+
+Here we use a parameter flag `commit` (default to `True`) to decide if we need to try committing the change before function return. This is because there are two different use cases of these Cascade Delete function:
+
+- **Used as root delete entry point**: This means user want to delete the entities of current table, so we call cascade delete function of this table. In this case, we should commit the changes after operation finished, so `commit=True`.
+- **Called by other delete function as multilevel cascade delete**: This function is called because user are trying to delete entities in other tables, and **this function being called to delete the cascade entities** because **those tables has relationship with this table**. In this case, the **final commit work should be done by the entry cascade delete function** but not this one, so `commit=False`.
 
 ## Operation Feedback
 
