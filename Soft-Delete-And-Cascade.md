@@ -1,15 +1,25 @@
 
+
 This project use Soft Delete pattern when handling row deletions in database. However, SQLAlchemy, the ORM Framework we are currently using, does not support well with such pattern.
 
 This article will briefly introduce the code pattern we used to deal with soft delete in our backend system.
 
 # Query
 
-After searching, I noticed that it's **possible to use the SQLAlchemy built-in feature [Adding Global WHERE Criteria](https://docs.sqlalchemy.org/en/20/orm/session_events.html#adding-global-where-on-criteria)**, However, I didn't dive into it because of limitation of time, and **continuing the method of manually adding `Entities.deleted == False` as the WHERE clause** when querying.
+~~After searching, I noticed that it's **possible to use the SQLAlchemy built-in feature [Adding Global WHERE Criteria](https://docs.sqlalchemy.org/en/20/orm/session_events.html#adding-global-where-on-criteria)**, However, I didn't dive into it because of limitation of time, and **continuing the method of manually adding `Entities.deleted == False` as the WHERE clause** when querying.~~
+
+We are now using **a Python package called `sqlalchemy-easy-softdelete`** to automatically handle the soft delete behaviour in our ORM query. _([GitHub Repo of this package](sqlalchemy-easy-softdelete))_
+
+The feature includes:
+
+- Add global WHERE criteria _(Could be overriden by `.execution_options(include_deleted=True)`)_
+- `delete()` and `undelete()` function
+
+Check out the GitHub repo of that package for more info.
 
 # Cascade Deletion
 
-This part also need to be implemented by ourselves, this article determine the basic standard of the implementation patterns.
+The cascade behaviour with soft deletion need to be implemented by ourselves, this article determine the basic standard of the implementation patterns.
 
 ## Creating Cascade Function
 
@@ -18,7 +28,7 @@ For **any entity that may need to perform Cascade Deletion**, we **create a func
 For example, there is One-To-Many relation between `User` and `Item` class, then we should create a function called:
 
 ```python
-async def get_cascade_items_from_users(ss: Session, users: Sequence[User], exclude_deleted: bool = True):
+async def get_cascade_items_from_users(ss: Session, users: Sequence[User]):
     # check database for all items have relationship with the users in the list
     return items
 ```
@@ -27,16 +37,13 @@ Here is an example in production:
 
 ```python
 async def get_cascade_questions_from_items(
-    ss: SessionDep, items: Sequence[orm.Item], exclude_deleted: bool = True
+    ss: SessionDep, items: Sequence[orm.Item]
 ):
     stmt = (
         select(orm.Question)
         .join(orm.Question.item)
         .where(orm.Item.item_id.in_([i.item_id for i in items]))
     )
-
-    if exclude_deleted:
-        stmt = stmt.where(orm.Question.deleted == False)
 
     res = await ss.scalars(stmt)
     return res.all()
@@ -61,18 +68,21 @@ async def remove_items_cascade(
     try:
         # delete question cascade of item
         questions = await get_cascade_questions_from_items(ss, items)
+        # notice, if questions also have cascade deletion behaviuor, 
+        # we may need to call remove_questions_cascade() function 
+        # instead of delete it directly.
         for q in questions:
             if not q.deleted:
                 q_count.inc()
-            q.deleted = True
+            q.delete() # Entity.delete() function is provided by soft delete plug Mixin.
 
         # delete items itself
         for i in items:
             if not i.deleted:
                 i_count.inc()
-            i.deleted = True
+            i.delete()
         
-        # commit if flag==true
+        # commit if flag enabled
         if commit:
             await ss.commit()
 
@@ -91,6 +101,8 @@ In this function:
 2. Perform cascade delete
 3. Finally, delete entities in this table
 4. Commit the change if needed
+
+You could consider we are doing **DFS iteration** through these tables to perform deletions.
 
 > Note that since we are using Soft Delete, so the **sequence is not matter in SQL level**, and no Foreign Key Constraint error will occurred even if the order is changed. But we **still recommend delete the cascade entities first**.
 
