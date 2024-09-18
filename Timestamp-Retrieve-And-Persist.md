@@ -9,6 +9,8 @@ def get_current_timestamp_ms() -> int:
 
 > For more info about timestamp and timezone in Python, please read [this blog article](https://blog.miguelgrinberg.com/post/it-s-time-for-a-change-datetime-utcnow-is-now-deprecated).
 
+Here notice we are using **Milliseconds Timestamp which have 13 digits** in total.
+
 # Persistence
 
 Currently, **all timestmap info is represent by using `int` type in Python**, and which will also be used to interact with SQLAlchemy. Base on the custom mapping config in the `ORMBaseClass`:
