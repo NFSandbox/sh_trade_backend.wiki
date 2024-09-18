@@ -13,7 +13,7 @@
 ### Resources & Links
 
 - [Dev Resources](./Dev-Resources)
-- [Online API Docs](https://zl8h2xg62d.apidog.io/)
+- [Online API Docs](https://shtrade.apidog.io/)
 
 # System Docs
 
