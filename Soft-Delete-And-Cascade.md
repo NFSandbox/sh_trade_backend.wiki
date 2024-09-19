@@ -105,10 +105,6 @@ In this function:
 
 You could consider we are doing **DFS iteration** through these tables to perform deletions.
 
-![Cascade Soft Delete](https://github.com/user-attachments/assets/9ed7b13c-55c9-47c7-bb6b-b180044b826d)
-
-The image above illustrates an **how nested cascade deletion works** in our system by taking User Removal as an example.
-
 > Note that since we are using Soft Delete, so the **sequence is not matter in SQL level**, and no Foreign Key Constraint error will occurred even if the order is changed. But we **still recommend delete the cascade entities first**.
 
 ### Commit Flag
@@ -117,6 +113,10 @@ Here we use a parameter flag `commit` (default to `True`) to decide if we need t
 
 - **Used as root delete entry point**: This means user want to delete the entities of current table, so we call cascade delete function of this table. In this case, we should commit the changes after operation finished, so `commit=True`.
 - **Called by other delete function as multilevel cascade delete**: This function is called because user are trying to delete entities in other tables, and **this function being called to delete the cascade entities** because **those tables has relationship with this table**. In this case, the **final commit work should be done by the entry cascade delete function** but not this one, so `commit=False`.
+
+![Cascade Soft Delete](https://github.com/user-attachments/assets/9ed7b13c-55c9-47c7-bb6b-b180044b826d)
+
+The image above illustrates an **how nested cascade deletion works** in our system by taking User Removal as an example.
 
 ## Operation Feedback
 
