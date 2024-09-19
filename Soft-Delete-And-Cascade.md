@@ -104,6 +104,8 @@ In this function:
 
 You could consider we are doing **DFS iteration** through these tables to perform deletions.
 
+![Cascade Soft Delete](https://github.com/user-attachments/assets/9ed7b13c-55c9-47c7-bb6b-b180044b826d)
+
 > Note that since we are using Soft Delete, so the **sequence is not matter in SQL level**, and no Foreign Key Constraint error will occurred even if the order is changed. But we **still recommend delete the cascade entities first**.
 
 ### Commit Flag
