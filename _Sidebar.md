@@ -8,6 +8,7 @@
 
 ### Dev Specifications
 
+- [File Structure](./File-Structure)
 - [Error Handling](./exception-handling)
 - [Soft Delete & Cascade](./Soft-Delete-And-Cascade)
 - [Timestamp: Retrieve & Persist](./Timestamp-Retrieve-And-Persist)
