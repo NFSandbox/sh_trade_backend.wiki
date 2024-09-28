@@ -2,6 +2,23 @@
 > This report is only used as course experiments report resources. 
 > For more accurate info about ORM and database design, please check out ORM class definition code directly.
 
+To make the SQLAlchemy Engine emit the constructed SQL Statement into `stdout` in realtime, 
+please enable the engine echo by update project config file
+
+```diff
+# /config/sql.py
+DB_HOST: str = "localhost"
+DB_NAME: str = "sh_trade"
+DB_USERNAME: str = "sh_trade"
+DB_PASSWORD: str = "sh_trade"
+
+- ENGINE_ECHO: bool = False
++ ENGINE_ECHO: bool = True
+"""
+Echo every SQL statement sent by SQLAlchemy engine
+"""
+```
+
 # Create Table
 
 Following statements are used to initialize a database with all the tables needed for our FastAPI and SQLAlchemy Python project.
