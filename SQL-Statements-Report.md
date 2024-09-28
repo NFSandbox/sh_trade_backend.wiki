@@ -7,10 +7,10 @@ please enable the engine echo by update project config file
 
 ```diff
 # /config/sql.py
-DB_HOST: str = "localhost"
-DB_NAME: str = "sh_trade"
-DB_USERNAME: str = "sh_trade"
-DB_PASSWORD: str = "sh_trade"
+DB_HOST: str = "..."
+DB_NAME: str = "..."
+DB_USERNAME: str = "..."
+DB_PASSWORD: str = "..."
 
 - ENGINE_ECHO: bool = False
 + ENGINE_ECHO: bool = True
