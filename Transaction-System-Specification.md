@@ -46,6 +46,8 @@ Cancel reason is Nullable, usually be set when timeout or user manually cancel a
 
 # Endpoints Design
 
+The following only list endpoints and infos that are not be abled to directly into the code comment, and act more as a supplement to the endpoint docs and code comments. Please also read API endpoints comment before using them.
+
 ## Get Transactions
 
 Just like the _Transactions_ in other apps, we categorized the transaction mainly by it's state:
