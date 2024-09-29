@@ -74,6 +74,11 @@ from provider import [part]
 
 [part].some_function_in_part_core()
 ```
+
+Check out the diagram below for a better understanding of this double-layer providers structure.
+
+![Double Layer Providers](https://github.com/user-attachments/assets/cb6025df-6527-42b9-ab59-1586c01d0460)
+
 _____
 
 When using core functions in other providers, we need to **directly import the `provider.[part].core` package** instead of `provider.[part]`, for example:
