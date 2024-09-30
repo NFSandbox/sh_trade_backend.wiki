@@ -17,6 +17,8 @@ Here we prefer not to directly public the sellers contact info, which is in orde
 
 Also, we do not prefer to open access of seller contact info to buyer when a trade been started, this is to prevent user for abusing the trade feature to start a trade only for the access of the sellers info.
 
+![Contact Info Design](https://github.com/user-attachments/assets/2827592d-5484-4205-8fa6-7df2222655a0)
+
 ## Identity Verification And Moderation Activities
 
 Contact info could be used to verify the identity of a certain user _(For example when you sign in to the system)_. In some cases, website moderators may also use this info to contact our users if necessary.
