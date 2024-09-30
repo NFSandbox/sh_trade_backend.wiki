@@ -74,6 +74,31 @@ Endpoint will check:
 
 If check passed, endpoint will update `accepted_time`, update transaction state to `processing`
 
+## Confirm Transaction
+
+Before a `user` try to confirm a `transaction`, we need to check:
+
+- If this user seller or buyer of the transaction
+- If the transaction is in `processing` state
+
+If check passed, we need to check:
+
+- If the user is seller
+	- Update `confirmed_time`, notify buyer to confirm.
+- If the user is buyer
+	- Update `confirmed_time`, call `complete_transaction()`
+-----
+
+Note that do not directly complete transaction using functions like `complete_transaction()`. Instead, **using `confirm_transaction()` to finally trigger the state update of transaction** state and mark it as `success`.
+
+However, some of the logic could be seperated into functions like `complete_transaction()`, for example:
+
+- Update transaction `completed_time`
+- Update transaction `state`
+- Update item `state`
+- Notify users.
+- Etc.
+
 # Ref
 
 [Transaction Design](https://github.com/NFSandbox/sh_trade_backend/wiki/Transaction-Design)
