@@ -1,3 +1,4 @@
+
 # Basic
 
 All custom error class and general custom error handling logic should be written inside `exception` directory.
@@ -104,3 +105,28 @@ As you see, although we say that we need to use different `name` for every sub-c
 same class to deal with errors in same category** based on the actual requirements.
 
 </details>
+
+# Validate Error When Testing
+
+This project **using APIDog as third party testing tools**. When using APIDog to validate the exception returned by `FastAPI` endpoints, you could **make use of PostProcessor module in APIDogs** to check the return body of the Response.
+
+As the `BaseErrorOut` Pydantic model indicates, all custom error in this project will be converted to the following JSON schema:
+
+```json
+{
+	"detail": {
+		"name": "error_name",
+		"message": "A brief description of this error."
+	}
+}
+```
+
+Then you could use PostProcessor in APIDogs to **validate a specific exception by making assertion to `$.detail.name` of the Response Body**:
+
+![Using PostProcessor to validate exceptions](https://github.com/user-attachments/assets/24449296-a3f7-4b96-a033-3592ca24b379)
+
+The example image above is showing how to validate an `identical_seller_buyer` exception returned by API server.
+
+When using PostProcessor to validate the exception, make sure you turned off "Validate Response":
+
+![Turn off ValidateResponse](https://github.com/user-attachments/assets/9306fbcf-e722-47ce-8955-0469969e0675)
