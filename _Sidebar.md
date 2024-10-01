@@ -6,6 +6,7 @@
 - [Entity-Relation Design](./Entity-Relation-Design)
 - [Transaction System Design](./Transaction-Design)
 - [Create Database Script](./Create-Database-Script)
+- [LOC Summary](./LOC-Summary)
 
 ### Dev Specifications
 
