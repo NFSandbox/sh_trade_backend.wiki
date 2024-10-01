@@ -5,6 +5,7 @@
 - [Requirements](./requirements)
 - [Entity-Relation Design](./Entity-Relation-Design)
 - [Transaction System Design](./Transaction-Design)
+- [Create Database Script](./Create-Database-Script)
 
 ### Dev Specifications
 
