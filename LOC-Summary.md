@@ -1,5 +1,3 @@
-# LOC Summary
-
 > [!note]
 > This Line-Of-Code summary is auto-generated using VSCode Line Counter plugins.
 
