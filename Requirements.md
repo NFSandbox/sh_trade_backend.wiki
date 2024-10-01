@@ -1,72 +1,81 @@
 
+
 This page listed the basic feature requirements of this system.
 
 # Auth
 
-- [x] Login
-  - [x] Login through any contact info entries
-  - [x] Login through username
-- [x] Register
-  - [ ] Captcha
+- [x] Sign In
+	- [x] Email Password Sign In
+	- [ ] TOTP Sign In
+- [x] Sign Up
+	- [ ] Email Addresss Validation
+	- [ ] Email Verification
+	- [ ] Captcha
+- [ ] 2FA
+- [x] Remove user 
 
 # User Profile
 
 ## Edit Profile
 
 - [x] Edit description
-- [ ] Add / remove contact entries
-- Verify campus ID
+- [x] Add / remove contact info
+- [ ] Verify campus ID
 
-## View Profile
+## Get Profile Info
 
-- Nickname
-- User verification state
-- Published item
-- Trade history
+- [x] Get user items
+- [x] Get user trade histories
 
 # Item
 
 ## Management
 
-- Create / remove item
-  - Name
-  - Image
-  - Description
-  - Q&A
-- Show / hide item
+- [x] Create / remove item
+  - [x] Name
+  - [ ] Image
+  - [x] Description
+- [ ] Show / hide item
+- [x] Remove item
 
 ## View
 
-- Show item info
-- Share item
-  - via link 
-  - via image with QRCode link to item page
+- [x] Get item info
+- [ ] Share item
+	- [ ] via link 
+	- [ ] via image with QRCode link to item page
+- [ ] Shared link preview support
+
+## Questions
+
+- [x] Get questions
+- [x] Create question
+- [x] Answer questions
+- [ ] Subscribe questions
+
+
+
 
 ## Discover
 
-- Search item
-  - by name
-  - by tag
-- Recommend item
-  - Based on view history
-  - Based on trade history
-  - Based on current trend
-  - Based on newly published
+- [ ] Search item
+  - [ ] by name
+  - [ ] by tag
+- [ ] Recommend item
+  - [ ] Based on view history
+  - [ ] Based on trade history
+  - [ ] Based on current trend
+  - [ ] Based on newly published
 
 > [!note]
 > The personalized recommendation could be implemented using algorithms like UBCF.
 
 # Trade
 
-## Buyer
-
-- Fav / un-fav an item
-- Ask private/public question
-- Send contact to seller
-
-## Seller
-
-- Answer question
-- Hide item
-- Sell item
+- [x] Start transaction
+- [x] Accept transaction
+- [x] Confirm transaction
+- [x] Complete transaction
+- [x] Cancel transaction
+- [ ] Transaction auto-close & auto-confirm
 
