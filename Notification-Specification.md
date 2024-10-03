@@ -56,6 +56,12 @@ class NotificationOut(BaseModel):
     content: NotificationContentOutUnion = Field(discriminator="content_type")
 ```
 
+Currently allowed `content_type`:
+
+- `text`
+- `markdown`
+- `url_action`
+
 # Endpoints
 
 - `/get`
