@@ -1,5 +1,6 @@
 
-# Basic
+
+# Basic Conception
 
 All custom error class and general custom error handling logic should be written inside `exception` directory.
 
@@ -10,11 +11,15 @@ Unified the format of custom error is also of benifit for frontend developing, w
 
 # About BaseClass
 
+## Structure
+
 There are three members:
 
 - `name` The **display name** of this error, **may be shown at frontend**.
 - `message` The **brief description** of this error, **may be shown at frontend**.
 - `status` Used by the _FastAPI Custom Error Handler_ to determine the response _HTTP Status Code_.
+
+> Keep in mind that API response does NOT contain any class hierarchy info, the `name` will be the unique identifier of different errors.
 
 ## Naming Convention
 
@@ -40,9 +45,15 @@ which is `BaseErrorOut`.
 But anyway when throwing error or creating subclasses, we don't need to consider this part of mechanism, and we only
 need to create new class from `BaseError`.
 
+## Validate Errors In API Returns
+
+In one word, **always use `detail.name` to validate a certain type of error when requesting API endpoints**.
+
+Although our custom `BaseError` and `BaseErrorOut` provide a custom HTTP  Status Code options, **never validate error based on HTTP Status Code in production environments**. There are several reasons of this rules, one is that when using CDN services *(e.g. Cloudflare)* to proxy the API endpoints, **some of HTTP Status Code may be intercepted and redirect to a custom page**. For example the `404 Not Found` error will generally be intercepted by Cloudflare and redirect to a `502 Bad Gateway` error page, which will cause error when you try to validate some error using `404` status code.
+
 # Creating Custom Error Sub-class
 
-Generally, the only thing we should do in subclass of `BaseError` is the `__init__()` function. In which:
+Generally, the only thing we should override in subclass of `BaseError` is the `__init__()` function. In which:
 
 - Deal with initialize logic of this kind of error. Determine `name`, `message` and `status` based on the logic.
 - Call `super().__init__(name=..., message=..., status=...)`
