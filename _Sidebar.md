@@ -16,6 +16,7 @@
 - [Soft Delete & Cascade](./Soft-Delete-And-Cascade)
 - [Timestamp: Retrieve & Persist](./Timestamp-Retrieve-And-Persist)
 - [Transaction System Spec](./Transaction-System-Specification)
+- [Notification Spec](./Notification-Specification)
 
 ### Resources & Links
 
