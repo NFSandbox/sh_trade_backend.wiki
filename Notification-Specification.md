@@ -1,3 +1,4 @@
+
 # ORM Class
 
 All different types of notifications should all be stored in the same table. And JSON could be considered when storing polymorphic content.
@@ -37,6 +38,14 @@ class NotificationContentOut(BaseModel):
     ...
 ```
 
+Currently supported `content_type` field:
+
+- `text`
+- `markdown`
+- `url_action`
+
+For more info about these content type, check out the **docstrings of their discriminator class**.
+
 ## NotificationOut
 
 The second step is to create a Pydantic class **with a discriminator field `content`** to **validate the whole `Notification` ORM class.**
@@ -56,12 +65,6 @@ class NotificationOut(BaseModel):
     content: NotificationContentOutUnion = Field(discriminator="content_type")
 ```
 
-Currently allowed `content_type`:
-
-- `text`
-- `markdown`
-- `url_action`
-
 # Endpoints
 
 - `/get`
@@ -76,6 +79,83 @@ Currently allowed `content_type`:
 - `boardcast_message`
 
 When using Notification functionalities, the process should not be directly added to providers. Instead, sending message in the endpoint functions _(As the same when we need to handle some validity checking)_
+
+# Callbacks
+
+## Basics
+
+The `NotificationSender` Python class allow us to add callbacks to different "signal"s.
+
+The **callback should be provided with a key**, or if `None`, use the `function.__name__` as the key. **Key should be unique in a certain "signal"**. In detail, the callbacks of different signals are stored in a `dict[str, CallbackFn]` structure:
+
+```
+cls.callbacks = {
+    "before": {
+        "callback_1": callable(),
+        ...
+    },
+    "upon": {},
+    "after": {},
+}
+```
+
+Callback manager **will NOT try to catch any exceptions caused by callback functions**.
+
+## Signals
+
+The basic flow is as below:
+
+1. [Init] Initialize temp variables
+2. **[Trigger]** Trigger "before" callback signal
+3. Validate send args
+4. Generate ORM class instance
+5. **[Trigger]** Trigger "upon" callback signal
+6. Commit to database
+7. **[Trigger]** Trigger "after" signal
+8. Clear temp variables
+9. Return 
+
+- `before` Sender and receiver determined
+- `upon` ORM class instance generated, but not add to database
+- `after` ORM class added to database, committed
+
+## Callback Function
+
+### Callback Type
+
+Callbacks function comply with following type:
+
+```python
+CallbackFnType = Callable[[NotificationSender], Awaitable[Any] | Any]
+```
+
+This means both **sync** and **async** function are supported.
+
+For callable and async detection,`is_callable()` and `inspect.is_awaitable()` is used.
+
+### Recommended Usage
+
+The recommend workflow is changing `curr_*` members of received `NotificationSender` instance. For example, if we want to stop message sent to user with id `1`, then we could write a callback function like below:
+
+```python
+def do_not_send_to_user_1(sender: NotificationSender):
+    if sender.curr_receiver.user_id == 1:
+        return False
+    return None
+```
+
+Another example, redirect message from user `1` to `2`
+
+```python
+def do_not_send_to_user_1(sender: NotificationSender):
+    if sender.curr_receiver.user_id == 1:
+        sender.curr_receiver = get_user_by_id_sync(2)
+    return None
+```
+
+### Returns
+
+If the **return value satisfy `<ret_value> == False`**, the notification sending process will be interrput, **however the callback function with the same "signal" will be executed**.
 
 # Benefits
 
