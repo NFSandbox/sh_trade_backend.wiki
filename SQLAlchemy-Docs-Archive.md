@@ -28,6 +28,9 @@ This series is tailored for SQLAlchemy ORM, thus contains more various examples,
 # Others
 
 - [Global WHERE Clauses](https://docs.sqlalchemy.org/en/20/orm/session_events.html#adding-global-where-on-criteria) May be useful when implementing soft-delete.
+- [SQLAlchemy JSON - Mutable Dict](https://docs.sqlalchemy.org/en/20/orm/extensions/mutable.html#module-sqlalchemy.ext.mutable)
+- [Beaware of SQLAlchemy JSON Type](https://amercader.net/blog/beware-of-json-fields-in-sqlalchemy/)
+
 
 -----
 
