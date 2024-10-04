@@ -164,6 +164,9 @@ async def callback_func(sender: NotificationSender):
     return True
 ```
 
+![Time Consuming Callback](https://github.com/user-attachments/assets/8dca32bd-0c8d-4d51-b974-40fd8833341e)
+
+
 One thing to notice is that since the actual task running in a loop, the **attributes of `sender` instance may changes during the callback execution**, or some of the **ORM instance may detached from the original session** that product it. Or even worse, the `sender()` is called again and the temp value is completely different!
 
  This possible changes should be taken into consideration when designing the callback using the above pattern. If you want to use the value at the point that the callback has been triggered, one of the approach is to extract those value you need in the outer callback function before passing as parameter instead of directly passing `sender` instance:
