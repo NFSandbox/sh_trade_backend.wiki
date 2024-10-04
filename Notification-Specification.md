@@ -153,6 +153,55 @@ def do_not_send_to_user_1(sender: NotificationSender):
     return None
 ```
 
+### Time-Consuming Callbacks
+
+For time-consuming callbacks, it's **not recommended to wait until the task finished** before return. Instead, consider **putting task in to current `asyncio` event loop** then **return immediately**.
+
+```python
+async def callback_func(sender: NotificationSender):
+    loop = asyncio.get_running_loop()
+    loop.create_task(_actual_time_consuming_callback(sender))
+    return True
+```
+
+One thing to notice is that since the actual task running in a loop, the **attributes of `sender` instance may changes during the callback execution**, or some of the **ORM instance may detached from the original session** that product it. Or even worse, the `sender()` is called again and the temp value is completely different!
+
+ This possible changes should be taken into consideration when designing the callback using the above pattern. If you want to use the value at the point that the callback has been triggered, one of the approach is to extract those value you need in the outer callback function before passing as parameter instead of directly passing `sender` instance:
+
+```python
+async def callback_fn(sender: NotificationSender):
+    try:
+        loop = get_running_loop()
+        loop.create_task(
+	        # here means all param received by the actual task function 
+	        # will be as the same value as they were when this callback 
+	        # function has been triggered.
+            _actual_time_consuming_task(
+                message_sender=sender.curr_sender,
+                message_receiver=sender.receiver,
+                message_content=sender.curr_content,
+                orm_notification=sender.curr_orm_notification,
+            )
+        )
+    except Exception as e:
+        ... # error handling
+    logger.debug("Telegram middleware returned")
+    return True
+```
+
+Also, if you need to exploit lazy-load feature of SQLAlchemy ORM, you need to refetch ORM instances since they may already been detached from original session:
+
+```python
+async def _actual_time_consuming_task(receiver: orm.User):
+    async with session_manager() as ss:
+        receiver = await ss.get(receiver.user_id)
+        # using receiver here with lazy-load feature.
+```
+
+If you don't want the possible error raised by callbacks to break the notification sending process, use a `try` `except` block to catch error inside callbacks.
+
+Also, you should manually handle the error message raised in `_actual_time_consuming_callback` function.
+
 ### Returns
 
 If the **return value satisfy `<ret_value> == False`**, the notification sending process will be interrput, **however the callback function with the same "signal" will be executed**.
