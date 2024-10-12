@@ -15,6 +15,7 @@
 - [Many-To-Many Relationship Implementation](./Many-To-Many-Relationship-Implementation)
 - [Soft Delete & Cascade](./Soft-Delete-And-Cascade)
 - [Timestamp: Retrieve & Persist](./Timestamp-Retrieve-And-Persist)
+- [Contact Info Spec](./Contact-Info-Specification)
 - [Transaction System Spec](./Transaction-System-Specification)
 - [Notification Spec](./Notification-Specification)
 - [Pagination Tools](./Pagination-Tools)
