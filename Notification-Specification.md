@@ -35,6 +35,7 @@ All classes used as a validator model of `content` should have a unique `content
 class NotificationContentOut(BaseModel):
 	# should be unique across all notification content out model class.
     content_type: Literal["text"] = "text"
+    category: str = "basic"
     ...
 ```
 
@@ -71,12 +72,12 @@ class NotificationOut(BaseModel):
 - `/read`
 - `/read_all`
 
-## Internal Endpoints
+## Internal Providers
 
 - `get_message`
 - `send_message`
 - `read_message`
-- `boardcast_message`
+- `boardcast_message` (Not Implemented)
 
 When using Notification functionalities, the process should not be directly added to providers. Instead, sending message in the endpoint functions _(As the same when we need to handle some validity checking)_
 
