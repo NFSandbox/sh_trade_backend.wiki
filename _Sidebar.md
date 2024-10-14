@@ -18,6 +18,7 @@
 - [Contact Info Spec](./Contact-Info-Specification)
 - [Transaction System Spec](./Transaction-System-Specification)
 - [Notification Spec](./Notification-Specification)
+- [Search System Spec](./Search-System-Specification)
 - [Pagination Tools](./Pagination-Tools)
 
 ### Resources & Links
